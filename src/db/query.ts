@@ -25,3 +25,29 @@ export async function queryOne<R extends pg.QueryResultRow>(
   const rows = await query<R>(sql, params, db);
   return rows[0] ?? null;
 }
+
+/** Maps a snake_case row onto its camelCase model, e.g. `period_start` -> `periodStart`. */
+export function camelizeRow<T>(row: object): T {
+  return Object.fromEntries(
+    Object.entries(row).map(([key, value]) => [key.replace(/_([a-z])/g, (_, char: string) => char.toUpperCase()), value]),
+  ) as T;
+}
+
+/**
+ * Runs `fn` inside BEGIN/COMMIT on a dedicated client. Any throw rolls the transaction back
+ * and is re-thrown to the caller.
+ */
+export async function withTransaction<T>(fn: (tx: Db) => Promise<T>): Promise<T> {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await fn(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (err) {
+    await client.query('ROLLBACK').catch(() => undefined);
+    throw err;
+  } finally {
+    client.release();
+  }
+}
