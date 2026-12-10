@@ -59,6 +59,16 @@ export function removeItem(cart: Cart, productId: string, grind: Grind): Cart {
   );
 }
 
+export interface ShippingOptions {
+  /** Subscriptions on weekly/biweekly plans always ship free. */
+  freeShipping?: boolean;
+}
+
+export function calculateShipping(subtotalCents: number, options: ShippingOptions = {}): number {
+  if (options.freeShipping || subtotalCents === 0) return 0;
+  return subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : FLAT_SHIPPING_CENTS;
+}
+
 export function calculateTotals(cart: Cart, products: Product[]): CartTotals {
   const byId = new Map(products.map((product) => [product.id, product]));
   const lineTotals = cart.items.map((item) => {
@@ -68,8 +78,7 @@ export function calculateTotals(cart: Cart, products: Product[]): CartTotals {
   });
 
   const subtotalCents = sumCents(lineTotals);
-  const shippingCents =
-    subtotalCents === 0 || subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : FLAT_SHIPPING_CENTS;
+  const shippingCents = calculateShipping(subtotalCents);
 
   return {
     itemCount: cart.items.reduce((count, item) => count + item.quantity, 0),
