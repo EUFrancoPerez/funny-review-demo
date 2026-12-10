@@ -1,22 +1,13 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { asyncHandler } from '../lib/errors';
-import { checkout, type CheckoutDeps } from './checkout';
-
-const ShippingAddressSchema = z.object({
-  name: z.string().min(1).max(120),
-  line1: z.string().min(1).max(200),
-  line2: z.string().max(200).optional(),
-  city: z.string().min(1).max(100),
-  region: z.string().min(2).max(100),
-  postalCode: z.string().min(3).max(12),
-  country: z.literal('US'),
-});
+import { PaymentMethodIdSchema, ShippingAddressSchema } from '../lib/schemas';
+import { checkout, type CheckoutDeps } from './checkoutService';
 
 const CheckoutBody = z.object({
   cartId: z.string().min(1),
   email: z.string().email(),
-  paymentMethodId: z.string().startsWith('pm_'),
+  paymentMethodId: PaymentMethodIdSchema,
   shippingAddress: ShippingAddressSchema,
 });
 

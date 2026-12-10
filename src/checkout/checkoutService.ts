@@ -3,6 +3,7 @@ import type { CatalogRepository } from '../catalog/catalogRepository';
 import { HttpError, PaymentRequiredError } from '../lib/errors';
 import { logger } from '../lib/logger';
 import type { Order, OrderRepository, ShippingAddress } from '../orders/orderRepository';
+import { chargeWithRetry, ChargeRetriesExhaustedError } from '../payments/chargeWithRetry';
 import { CardDeclinedError, type PaymentProvider } from '../payments/provider';
 
 export interface CheckoutDeps {
@@ -52,7 +53,8 @@ export async function checkout(deps: CheckoutDeps, input: CheckoutInput): Promis
   const log = logger.child({ orderId: order.id });
 
   try {
-    const charge = await deps.payments.charge(
+    const charge = await chargeWithRetry(
+      deps.payments,
       {
         amountCents: order.totalCents,
         currency: order.currency,
@@ -60,7 +62,7 @@ export async function checkout(deps: CheckoutDeps, input: CheckoutInput): Promis
         description: `Brewly order ${order.id}`,
         metadata: { orderId: order.id },
       },
-      { idempotencyKey: `order_${order.id}` },
+      { idempotencyKey: `order_${order.id}`, logger: log },
     );
 
     await deps.orders.markPaid(order.id, charge.id);
@@ -72,6 +74,10 @@ export async function checkout(deps: CheckoutDeps, input: CheckoutInput): Promis
     if (err instanceof CardDeclinedError) {
       log.info('checkout.card_declined', { declineCode: err.declineCode });
       throw new PaymentRequiredError(err.message);
+    }
+    if (err instanceof ChargeRetriesExhaustedError) {
+      log.error('checkout.payment_unavailable', { attempts: err.attempts });
+      throw new HttpError(503, 'Our payment provider is having trouble. Please try again in a minute.', 'payment_unavailable');
     }
     log.error('checkout.charge_failed', { message: err instanceof Error ? err.message : String(err) });
     throw err;

@@ -2,6 +2,7 @@ import { Router, type Response } from 'express';
 import { z } from 'zod';
 import type { CatalogRepository } from '../catalog/catalogRepository';
 import { asyncHandler, NotFoundError } from '../lib/errors';
+import { GrindSchema } from '../lib/schemas';
 import {
   addItem,
   calculateTotals,
@@ -11,8 +12,6 @@ import {
   type Cart,
   type CartStore,
 } from './cart';
-
-const GrindSchema = z.enum(['whole_bean', 'espresso', 'filter', 'french_press']);
 
 const AddItemBody = z.object({
   productId: z.string().min(1),

@@ -60,6 +60,14 @@ export class ProviderTimeoutError extends Error {
   }
 }
 
+/** PayBridge could not be reached, or answered 502/503/504. */
+export class ProviderUnavailableError extends ProviderError {
+  constructor(message: string, status = 503) {
+    super(message, status, 'unavailable');
+    this.name = 'ProviderUnavailableError';
+  }
+}
+
 export interface PaymentProvider {
   charge(request: ChargeRequest, options?: RequestOptions): Promise<Charge>;
   getCharge(chargeId: string): Promise<Charge>;
@@ -138,6 +146,7 @@ export class PayBridgeClient implements PaymentProvider {
       return json;
     } catch (err) {
       if (controller.signal.aborted) throw new ProviderTimeoutError(timeoutMs);
+      if (err instanceof TypeError) throw new ProviderUnavailableError(`PayBridge unreachable: ${err.message}`);
       throw err;
     } finally {
       clearTimeout(timer);
@@ -160,6 +169,12 @@ function toProviderError(status: number, body: PayBridgeErrorBody): ProviderErro
   const message = body.error?.message ?? `PayBridge request failed with ${status}`;
   if (body.error?.type === 'card_error') {
     return new CardDeclinedError(message, body.error.decline_code ?? 'generic_decline');
+  }
+  if (status === 502 || status === 503 || status === 504) {
+    return new ProviderUnavailableError(message, status);
+  }
+  if (status === 429) {
+    return new ProviderError(message, status, 'rate_limited');
   }
   return new ProviderError(message, status, body.error?.code ?? 'api_error');
 }
