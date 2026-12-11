@@ -1,5 +1,6 @@
 import type { PlanId } from '../billing/plans';
 import type { Grind } from '../cart/cart';
+import { addDays } from '../lib/dates';
 import type { Currency } from '../lib/money';
 import type { ShippingAddress } from '../orders/orderRepository';
 
@@ -49,6 +50,15 @@ export interface SubscriptionInvoice {
 
 /** After this many consecutive failed renewals the subscription is cancelled. */
 export const MAX_FAILED_RENEWALS = 3;
+
+/** Days to wait before the next renewal attempt, by number of consecutive failures so far. */
+const RENEWAL_RETRY_DAYS: Record<number, number> = { 1: 1, 2: 3 };
+
+/** When to try again after `failures` consecutive failed renewals; null means give up. */
+export function renewalRetryAt(failures: number, now: Date): Date | null {
+  if (failures >= MAX_FAILED_RENEWALS) return null;
+  return addDays(now, RENEWAL_RETRY_DAYS[failures] ?? 1);
+}
 
 export function isRenewable(subscription: Subscription, now: Date): boolean {
   return (
