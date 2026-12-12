@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { CartPage } from './pages/Cart';
 import { CatalogPage } from './pages/Catalog';
 import { CheckoutPage } from './pages/Checkout';
+import { SubscriptionSettingsPage } from './pages/SubscriptionSettings';
 
-type Route = 'catalog' | 'cart' | 'checkout';
+type Route = { name: 'catalog' | 'cart' | 'checkout' } | { name: 'subscription'; id: string };
 
 function currentRoute(): Route {
-  const path = window.location.hash.replace(/^#\/?/, '');
-  return path === 'cart' || path === 'checkout' ? path : 'catalog';
+  const [page, id] = window.location.hash.replace(/^#\/?/, '').split('/');
+  if (page === 'subscription' && id) return { name: 'subscription', id };
+  return { name: page === 'cart' || page === 'checkout' ? page : 'catalog' };
 }
 
 export function App() {
@@ -31,9 +33,10 @@ export function App() {
         </nav>
       </header>
       <main className="app__main">
-        {route === 'catalog' && <CatalogPage />}
-        {route === 'cart' && <CartPage />}
-        {route === 'checkout' && <CheckoutPage />}
+        {route.name === 'catalog' && <CatalogPage />}
+        {route.name === 'cart' && <CartPage />}
+        {route.name === 'checkout' && <CheckoutPage />}
+        {route.name === 'subscription' && <SubscriptionSettingsPage subscriptionId={route.id} />}
       </main>
     </div>
   );
