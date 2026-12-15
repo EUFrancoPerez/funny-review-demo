@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
-import { api, ApiError, formatCents, type Order, type ShippingAddress } from '../api';
+import { useEffect, useState, type FormEvent } from 'react';
+import { api, ApiError, formatCents, type CartItem, type Order, type PlanId, type ShippingAddress } from '../api';
+import { PlanPicker } from '../components/PlanPicker';
 
 const TEST_CARDS = [
   { id: 'pm_card_visa', label: 'Visa ending 4242' },
@@ -16,6 +17,15 @@ export function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [order, setOrder] = useState<Order | null>(null);
+  // Single-coffee carts can be turned into a subscription instead of a one-off order.
+  const [subscribable, setSubscribable] = useState<CartItem | null>(null);
+  const [planId, setPlanId] = useState<PlanId | null>(null);
+
+  useEffect(() => {
+    Promise.all([api.getFeatures(), api.getCart()]).then(([{ features }, { cart }]) => {
+      if (features.subscriptions && cart.items.length === 1) setSubscribable(cart.items[0]!);
+    });
+  }, []);
 
   const field = (key: keyof ShippingAddress) => ({
     value: address[key] ?? '',
@@ -27,6 +37,11 @@ export function CheckoutPage() {
     setSubmitting(true);
     setError(null);
     try {
+      if (subscribable && planId) {
+        const { subscription } = await api.createSubscription({ ...subscribable, planId, email, paymentMethodId, shippingAddress: address });
+        window.location.hash = `#/subscription/${subscription.id}`;
+        return;
+      }
       const result = await api.checkout({ email, paymentMethodId, shippingAddress: address });
       setOrder(result.order);
     } catch (err) {
@@ -73,13 +88,16 @@ export function CheckoutPage() {
           ))}
         </select>
       </label>
+      {subscribable && (
+        <PlanPicker productId={subscribable.productId} bags={subscribable.quantity} value={planId} onChange={setPlanId} />
+      )}
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
       <button type="submit" disabled={submitting}>
-        {submitting ? 'Placing order…' : 'Place order'}
+        {submitting ? 'Placing order…' : planId ? 'Start subscription' : 'Place order'}
       </button>
     </form>
   );

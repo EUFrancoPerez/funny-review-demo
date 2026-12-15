@@ -1,0 +1,223 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`email templates > renders a receipt with a proration credit and shipping 1`] = `
+{
+  "html": "<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Brewly receipt</title>
+  </head>
+  <body style="margin:0;background:#f6f1eb;font-family:Georgia,serif;color:#2b1d14;">
+    <span style="display:none;max-height:0;overflow:hidden;">Huila Las Flores, Dec 15, 2026 to Dec 29, 2026</span>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;">
+            <tr>
+              <td style="padding:24px 32px;border-bottom:1px solid #eadfd3;font-size:22px;font-weight:bold;">Brewly</td>
+            </tr>
+            <tr>
+              <td style="padding:24px 32px;font-size:15px;line-height:1.5;">
+                <p>Hi Ada,</p>
+                <p>Thanks for brewing with us. Here is the receipt for your monthly delivery.</p>
+                <table role="presentation" width="100%" cellpadding="4" cellspacing="0" style="margin:16px 0;">
+                  <tr><td>Huila Las Flores, 1 bag (whole bean)</td><td align="right">$18.00</td></tr>
+                  <tr><td>Subscriber savings</td><td align="right">-$1.80</td></tr>
+                  <tr><td>Plan change adjustment</td><td align="right">-$4.05</td></tr>
+                  <tr><td>Shipping</td><td align="right">$5.95</td></tr>
+                  <tr><td>Total paid</td><td align="right">$18.10</td></tr>
+                </table>
+                <p style="font-size:13px;color:#8a7767;">Invoice inv_7Qe2xKpL · Dec 15, 2026 to Dec 29, 2026 · Charge ch_3Pq81LxVn2</p>
+                <p><a href="https://brewly.example/#/subscription/sub_Hc81mZ0q" style="color:#9b4a1b;">Manage your subscription</a></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 32px;font-size:12px;color:#8a7767;">
+                Brewly Coffee Co. · 410 SE Alder St, Portland, OR 97214<br />
+                You are receiving this email because you have a Brewly subscription.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>",
+  "subject": "Your Brewly receipt: $18.10",
+  "text": "Hi Ada,
+
+Thanks for brewing with us. Here is the receipt for your monthly delivery.
+
+Huila Las Flores, 1 bag (whole bean): $18.00
+Subscriber savings: -$1.80
+Plan change adjustment: -$4.05
+Shipping: $5.95
+Total paid: $18.10
+
+Invoice inv_7Qe2xKpL · Dec 15, 2026 to Dec 29, 2026
+Manage your subscription: https://brewly.example/#/subscription/sub_Hc81mZ0q",
+  "to": "ada@example.com",
+}
+`;
+
+exports[`email templates > renders a renewal receipt 1`] = `
+{
+  "html": "<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Brewly receipt</title>
+  </head>
+  <body style="margin:0;background:#f6f1eb;font-family:Georgia,serif;color:#2b1d14;">
+    <span style="display:none;max-height:0;overflow:hidden;">Huila Las Flores, Dec 15, 2026 to Dec 29, 2026</span>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;">
+            <tr>
+              <td style="padding:24px 32px;border-bottom:1px solid #eadfd3;font-size:22px;font-weight:bold;">Brewly</td>
+            </tr>
+            <tr>
+              <td style="padding:24px 32px;font-size:15px;line-height:1.5;">
+                <p>Hi Ada,</p>
+                <p>Thanks for brewing with us. Here is the receipt for your every two weeks delivery.</p>
+                <table role="presentation" width="100%" cellpadding="4" cellspacing="0" style="margin:16px 0;">
+                  <tr><td>Huila Las Flores, 2 bags (french press)</td><td align="right">$36.00</td></tr>
+                  <tr><td>Subscriber savings</td><td align="right">-$4.32</td></tr>
+                  <tr><td>Shipping</td><td align="right">Free</td></tr>
+                  <tr><td>Total paid</td><td align="right">$31.68</td></tr>
+                </table>
+                <p style="font-size:13px;color:#8a7767;">Invoice inv_7Qe2xKpL · Dec 15, 2026 to Dec 29, 2026 · Charge ch_3Pq81LxVn2</p>
+                <p>Your next delivery is scheduled for <strong>Dec 29, 2026</strong>.</p>
+                <p><a href="https://brewly.example/#/subscription/sub_Hc81mZ0q" style="color:#9b4a1b;">Manage your subscription</a></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 32px;font-size:12px;color:#8a7767;">
+                Brewly Coffee Co. · 410 SE Alder St, Portland, OR 97214<br />
+                You are receiving this email because you have a Brewly subscription.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>",
+  "subject": "Your Brewly receipt: $31.68",
+  "text": "Hi Ada,
+
+Thanks for brewing with us. Here is the receipt for your every two weeks delivery.
+
+Huila Las Flores, 2 bags (french press): $36.00
+Subscriber savings: -$4.32
+Shipping: Free
+Total paid: $31.68
+
+Invoice inv_7Qe2xKpL · Dec 15, 2026 to Dec 29, 2026
+Next delivery: Dec 29, 2026
+Manage your subscription: https://brewly.example/#/subscription/sub_Hc81mZ0q",
+  "to": "ada@example.com",
+}
+`;
+
+exports[`email templates > renders the cancellation notice when retries are exhausted 1`] = `
+{
+  "html": "<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment problem</title>
+  </head>
+  <body style="margin:0;background:#f6f1eb;font-family:Georgia,serif;color:#2b1d14;">
+    <span style="display:none;max-height:0;overflow:hidden;">We could not charge $31.68</span>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;">
+            <tr>
+              <td style="padding:24px 32px;border-bottom:1px solid #eadfd3;font-size:22px;font-weight:bold;">Brewly</td>
+            </tr>
+            <tr>
+              <td style="padding:24px 32px;font-size:15px;line-height:1.5;">
+                <p>Hi Ada,</p>
+                <p>We could not charge $31.68 for your every two weeks Brewly delivery (invoice inv_7Qe2xKpL).</p>
+                <p>After several attempts we have cancelled your subscription. You can restart it any time.</p>
+                <p><a href="https://brewly.example/#/subscription/sub_Hc81mZ0q" style="color:#9b4a1b;">Update your payment details</a></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 32px;font-size:12px;color:#8a7767;">
+                Brewly Coffee Co. · 410 SE Alder St, Portland, OR 97214<br />
+                You are receiving this email because you have a Brewly subscription.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>",
+  "subject": "Your Brewly subscription has been cancelled",
+  "text": "Hi Ada,
+
+We could not charge $31.68 for your every two weeks Brewly delivery (invoice inv_7Qe2xKpL).
+After several attempts we have cancelled your subscription. You can restart it any time.
+
+Update your payment details: https://brewly.example/#/subscription/sub_Hc81mZ0q",
+  "to": "ada@example.com",
+}
+`;
+
+exports[`email templates > renders the payment failed email with a retry date 1`] = `
+{
+  "html": "<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment problem</title>
+  </head>
+  <body style="margin:0;background:#f6f1eb;font-family:Georgia,serif;color:#2b1d14;">
+    <span style="display:none;max-height:0;overflow:hidden;">We could not charge $31.68</span>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;">
+            <tr>
+              <td style="padding:24px 32px;border-bottom:1px solid #eadfd3;font-size:22px;font-weight:bold;">Brewly</td>
+            </tr>
+            <tr>
+              <td style="padding:24px 32px;font-size:15px;line-height:1.5;">
+                <p>Hi Ada,</p>
+                <p>We could not charge $31.68 for your every two weeks Brewly delivery (invoice inv_7Qe2xKpL).</p>
+                <p>We will try again on Dec 16, 2026. Updating your card before then keeps your deliveries on schedule.</p>
+                <p><a href="https://brewly.example/#/subscription/sub_Hc81mZ0q" style="color:#9b4a1b;">Update your payment details</a></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 32px;font-size:12px;color:#8a7767;">
+                Brewly Coffee Co. · 410 SE Alder St, Portland, OR 97214<br />
+                You are receiving this email because you have a Brewly subscription.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>",
+  "subject": "Action needed: your Brewly payment did not go through",
+  "text": "Hi Ada,
+
+We could not charge $31.68 for your every two weeks Brewly delivery (invoice inv_7Qe2xKpL).
+We will try again on Dec 16, 2026. Updating your card before then keeps your deliveries on schedule.
+
+Update your payment details: https://brewly.example/#/subscription/sub_Hc81mZ0q",
+  "to": "ada@example.com",
+}
+`;

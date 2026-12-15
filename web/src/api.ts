@@ -40,6 +40,37 @@ export interface Order {
   email: string;
 }
 
+export type PlanId = 'weekly' | 'biweekly' | 'monthly';
+
+export interface PlanQuote {
+  id: PlanId;
+  name: string;
+  tagline: string;
+  discountPercent: number;
+  freeShipping: boolean;
+  price: { subtotalCents: number; shippingCents: number; totalCents: number };
+}
+
+export interface Subscription {
+  id: string;
+  planId: PlanId;
+  productId: string;
+  grind: Grind;
+  bagsPerDelivery: number;
+  status: 'active' | 'paused' | 'past_due' | 'cancelled';
+  nextRenewalAt: string | null;
+}
+
+export interface Invoice {
+  id: string;
+  periodStart: string;
+  periodEnd: string;
+  totalCents: number;
+  status: 'open' | 'paid' | 'failed' | 'void';
+}
+
+export type SubscriptionChange = Partial<Pick<Subscription, 'planId' | 'bagsPerDelivery' | 'grind'>>;
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -84,6 +115,18 @@ export const api = {
     request<CartResponse>(`/cart/${getCartId()}/items/${productId}`, json('PATCH', { grind, quantity })),
   checkout: (input: { email: string; paymentMethodId: string; shippingAddress: ShippingAddress }) =>
     request<{ order: Order }>('/checkout', json('POST', { ...input, cartId: getCartId() })),
+
+  getFeatures: () => request<{ features: { subscriptions: boolean } }>('/features'),
+  listPlans: (productId: string, bags: number) =>
+    request<{ plans: PlanQuote[] }>(`/plans?productId=${encodeURIComponent(productId)}&bags=${bags}`),
+  createSubscription: (input: CartItem & { planId: PlanId; email: string; paymentMethodId: string; shippingAddress: ShippingAddress }) =>
+    request<{ subscription: Subscription }>('/subscriptions', json('POST', { ...input, bagsPerDelivery: input.quantity })),
+  getSubscription: (id: string) => request<{ subscription: Subscription }>(`/subscriptions/${id}`),
+  updateSubscription: (id: string, change: SubscriptionChange) =>
+    request<{ subscription: Subscription }>(`/subscriptions/${id}`, json('PATCH', change)),
+  subscriptionAction: (id: string, action: 'pause' | 'resume' | 'cancel') =>
+    request<{ subscription: Subscription }>(`/subscriptions/${id}/${action}`, { method: 'POST' }),
+  listInvoices: (id: string) => request<{ invoices: Invoice[] }>(`/subscriptions/${id}/invoices`),
 };
 
 export function formatCents(cents: number): string {

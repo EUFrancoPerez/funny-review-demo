@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { InMemoryCartStore } from '../src/cart/cart';
 import type { CatalogRepository, Product } from '../src/catalog/catalogRepository';
-import { checkout, type CheckoutDeps } from '../src/checkout/checkout';
+import { checkout, type CheckoutDeps } from '../src/checkout/checkoutService';
 import type { Order, OrderRepository } from '../src/orders/orderRepository';
 import { CardDeclinedError, type PaymentProvider } from '../src/payments/provider';
 
@@ -90,7 +90,7 @@ describe('checkout', () => {
     expect(payments.charge).toHaveBeenCalledTimes(1);
     expect(payments.charge).toHaveBeenCalledWith(
       expect.objectContaining({ amountCents: 4400, currency: 'USD', paymentMethodId: 'pm_card_visa' }),
-      { idempotencyKey: 'order_ord_1' },
+      expect.objectContaining({ idempotencyKey: 'order_ord_1' }),
     );
     expect(deps.orders.markPaid).toHaveBeenCalledWith('ord_1', 'ch_123');
     expect((await deps.carts.get('cart_1')).items).toEqual([]);
