@@ -1,3 +1,5 @@
+> ⚠️ **Demo repository for [Funny Review](https://github.com/EUFrancoPerez/funny-review).** Brewly is not a real shop. The `feat/subscriptions` pull request was written to look like a large AI-generated PR and **intentionally contains a payment bug** so that Funny Review's replay can surface it as a "plot twist". Do not use this code.
+
 # Brewly
 
 Small-batch coffee beans, roasted to order and delivered.
